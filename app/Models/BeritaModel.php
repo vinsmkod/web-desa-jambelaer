@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class BeritaModel extends Model
@@ -60,19 +61,34 @@ class BeritaModel extends Model
     public function getGambarUrlAttribute(): string
     {
         if ($this->gambar) {
+            // 1. URL lengkap (http/https)
             if (filter_var($this->gambar, FILTER_VALIDATE_URL)) {
                 return $this->gambar;
             }
-            if (file_exists(public_path('storage/' . $this->gambar))) {
-                return asset('storage/' . $this->gambar);
+
+            // Bersihkan leading slash agar konsisten
+            $cleanPath = ltrim($this->gambar, '/\\');
+
+            // 2. Tersimpan di disk 'public' Laravel (storage/app/public/)
+            //    Contoh: "berita/nama-file.jpg"
+            if (Storage::disk('public')->exists($cleanPath)) {
+                return asset('storage/' . $cleanPath);
             }
-            if (file_exists(public_path($this->gambar))) {
-                return asset($this->gambar);
+
+            // 3. Path jika ada di public/storage/
+            if (file_exists(public_path('storage/' . $cleanPath))) {
+                return asset('storage/' . $cleanPath);
+            }
+
+            // 4. Path langsung di folder public/
+            //    Contoh: "uploads/img/beranda.jpeg"
+            if (file_exists(public_path($cleanPath))) {
+                return asset($cleanPath);
             }
         }
 
-        // Gambar fallback default lokal
-        return asset('uploads/img/DESA_JAMBELAER.png');
+        // Fallback: placeholder berita (bukan logo desa)
+        return asset('uploads/img/beranda.jpeg');
     }
 
     // ── Relationships ────────────────────────────────────────────────────────

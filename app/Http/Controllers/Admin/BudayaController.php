@@ -70,8 +70,11 @@ class BudayaController extends Controller
 
         $imgPath = $budaya->img;
         if ($request->hasFile('img')) {
-            if ($imgPath && file_exists(public_path($imgPath))) {
-                @unlink(public_path($imgPath));
+            if ($imgPath) {
+                $cleanOld = ltrim($imgPath, '/\\');
+                if (!str_starts_with($cleanOld, 'uploads/img/') && file_exists(public_path($cleanOld))) {
+                    @unlink(public_path($cleanOld));
+                }
             }
             $file = $request->file('img');
             $filename = 'budaya_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
@@ -93,8 +96,11 @@ class BudayaController extends Controller
 
     public function destroy(BudayaModel $budaya)
     {
-        if ($budaya->img && file_exists(public_path($budaya->img))) {
-            @unlink(public_path($budaya->img));
+        if ($budaya->img) {
+            $cleanOld = ltrim($budaya->img, '/\\');
+            if (!str_starts_with($cleanOld, 'uploads/img/') && file_exists(public_path($cleanOld))) {
+                @unlink(public_path($cleanOld));
+            }
         }
         $budaya->delete();
 

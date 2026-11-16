@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BeritaModel;
+use App\Models\UserModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -40,11 +41,13 @@ class BeritaController extends Controller
         $user = Auth::user();
         $allowedKategori = [
             BeritaModel::KATEGORI_KEGIATAN_PEMERINTAHAN => 'Kegiatan Pemerintahan',
-            BeritaModel::KATEGORI_PEMBANGUNAN_DESA     => 'Pembangunan Desa',
+            BeritaModel::KATEGORI_PEMBANGUNAN_DESA      => 'Pembangunan Desa',
         ];
 
-        // Staff desa, kepala desa, dan admin dapat mengelola semua kategori
-        if (!$user || !$user->isKasiPemerintahan()) {
+        // Hanya Kasi Pemerintahan MURNI (bukan admin) yang dibatasi
+        // Admin, Staff Desa, Kepala Desa boleh semua kategori termasuk 'umum'
+        $isKasiOnly = $user && $user->role === UserModel::ROLE_KASI_PEMERINTAHAN;
+        if (!$isKasiOnly) {
             $allowedKategori = array_merge([
                 BeritaModel::KATEGORI_UMUM => 'Umum / Kemasyarakatan',
             ], $allowedKategori);
@@ -59,12 +62,17 @@ class BeritaController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
+
+        // Kasi Pemerintahan (bukan admin) hanya boleh kategori pemerintahan & pembangunan.
+        // Admin, Staff Desa, Kepala Desa boleh semua kategori termasuk 'umum'.
+        $isKasiOnly = $user && $user->role === UserModel::ROLE_KASI_PEMERINTAHAN;
+
         $allowedKategoriValues = [
             BeritaModel::KATEGORI_KEGIATAN_PEMERINTAHAN,
             BeritaModel::KATEGORI_PEMBANGUNAN_DESA,
         ];
 
-        if (!$user || !$user->isKasiPemerintahan()) {
+        if (!$isKasiOnly) {
             $allowedKategoriValues[] = BeritaModel::KATEGORI_UMUM;
         }
 
@@ -123,9 +131,10 @@ class BeritaController extends Controller
     public function edit(BeritaModel $berita)
     {
         $user = Auth::user();
+        $isKasiOnly = $user && $user->role === UserModel::ROLE_KASI_PEMERINTAHAN;
 
-        // Kasi Pemerintahan dibatasi hanya untuk kegiatan pemerintahan & rencana pembangunan desa
-        if ($user && $user->isKasiPemerintahan() && !in_array($berita->kategori, [
+        // Kasi Pemerintahan MURNI dibatasi hanya berita pemerintahan & pembangunan
+        if ($isKasiOnly && !in_array($berita->kategori, [
             BeritaModel::KATEGORI_KEGIATAN_PEMERINTAHAN,
             BeritaModel::KATEGORI_PEMBANGUNAN_DESA,
         ])) {
@@ -134,10 +143,10 @@ class BeritaController extends Controller
 
         $allowedKategori = [
             BeritaModel::KATEGORI_KEGIATAN_PEMERINTAHAN => 'Kegiatan Pemerintahan',
-            BeritaModel::KATEGORI_PEMBANGUNAN_DESA     => 'Pembangunan Desa',
+            BeritaModel::KATEGORI_PEMBANGUNAN_DESA      => 'Pembangunan Desa',
         ];
 
-        if (!$user || !$user->isKasiPemerintahan()) {
+        if (!$isKasiOnly) {
             $allowedKategori = array_merge([
                 BeritaModel::KATEGORI_UMUM => 'Umum / Kemasyarakatan',
             ], $allowedKategori);
@@ -152,8 +161,9 @@ class BeritaController extends Controller
     public function update(Request $request, BeritaModel $berita)
     {
         $user = Auth::user();
+        $isKasiOnly = $user && $user->role === UserModel::ROLE_KASI_PEMERINTAHAN;
 
-        if ($user && $user->isKasiPemerintahan() && !in_array($berita->kategori, [
+        if ($isKasiOnly && !in_array($berita->kategori, [
             BeritaModel::KATEGORI_KEGIATAN_PEMERINTAHAN,
             BeritaModel::KATEGORI_PEMBANGUNAN_DESA,
         ])) {
@@ -165,7 +175,7 @@ class BeritaController extends Controller
             BeritaModel::KATEGORI_PEMBANGUNAN_DESA,
         ];
 
-        if (!$user || !$user->isKasiPemerintahan()) {
+        if (!$isKasiOnly) {
             $allowedKategoriValues[] = BeritaModel::KATEGORI_UMUM;
         }
 
@@ -227,8 +237,9 @@ class BeritaController extends Controller
     public function destroy(BeritaModel $berita)
     {
         $user = Auth::user();
+        $isKasiOnly = $user && $user->role === UserModel::ROLE_KASI_PEMERINTAHAN;
 
-        if ($user && $user->isKasiPemerintahan() && !in_array($berita->kategori, [
+        if ($isKasiOnly && !in_array($berita->kategori, [
             BeritaModel::KATEGORI_KEGIATAN_PEMERINTAHAN,
             BeritaModel::KATEGORI_PEMBANGUNAN_DESA,
         ])) {

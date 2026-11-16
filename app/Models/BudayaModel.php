@@ -68,8 +68,9 @@ class BudayaModel extends Model
             if (filter_var($this->img, FILTER_VALIDATE_URL)) {
                 return $this->img;
             }
-            if (file_exists(public_path($this->img))) {
-                return asset($this->img);
+            $cleanPath = ltrim($this->img, '/\\');
+            if (file_exists(public_path($cleanPath))) {
+                return asset($cleanPath);
             }
         }
 

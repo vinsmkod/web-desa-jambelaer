@@ -14,6 +14,7 @@ class UserModel extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $table = 'users';
     protected $primaryKey = 'user_id';
 
     public const ROLE_STAFF_DESA        = 'staff_desa';

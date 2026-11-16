@@ -23,7 +23,7 @@
         if ($pageTitle) {
             $fullTitle = $pageTitle . ' | ' . $siteName;
         } else {
-            $fullTitle = $siteName . ' â€” Portal Resmi Desa Jambelaer, Kecamatan Dawuan, Kabupaten Subang';
+            $fullTitle = $siteName . ' — Portal Resmi Desa Jambelaer, Kecamatan Dawuan, Kabupaten Subang';
         }
 
         // Build canonical URL (use section if provided, else current URL without query)
@@ -508,7 +508,7 @@
                     </div>
                     <div class="leading-tight">
                         <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-forest-900 block leading-none">DESA JAMBELAER</span>
-                        <span class="text-[9px] text-sand-700 font-semibold tracking-widest uppercase block mt-0.5 hidden sm:block">Kec. Dawuan Â· Kab. Subang</span>
+                        <span class="text-[9px] text-sand-700 font-semibold tracking-widest uppercase block mt-0.5 hidden sm:block">Kec. Dawuan &middot; Kab. Subang</span>
                     </div>
                 </a>
 
@@ -784,7 +784,7 @@
                         </div>
                         <div>
                             <span class="font-display font-extrabold text-sm text-white block leading-tight">Pemerintah Desa Jambelaer</span>
-                            <span class="text-[10px] text-sand-400 tracking-widest uppercase">Kec. Dawuan Â· Kab. Subang Â· Jawa Barat</span>
+                            <span class="text-[10px] text-sand-400 tracking-widest uppercase">Kec. Dawuan &middot; Kab. Subang &middot; Jawa Barat</span>
                         </div>
                     </div>
                     <p class="text-sm text-white/50 leading-relaxed font-light max-w-xs">
@@ -883,7 +883,7 @@
                         </li>
                         <li class="flex items-center gap-2.5">
                             <i data-lucide="clock" class="w-3.5 h-3.5 text-sand-400 flex-shrink-0"></i>
-                            <span class="text-xs text-white/50 font-light">{{ \App\Models\PengaturanModel::get('desa_jam_buka', 'Senin â€“ Jumat: 08:00 â€“ 15:30 WIB') }}</span>
+                            <span class="text-xs text-white/50 font-light">{{ \App\Models\PengaturanModel::get('desa_jam_buka', 'Senin &ndash; Jumat: 08:00 &ndash; 15:30 WIB') }}</span>
                         </li>
                     </ul>
                 </div>
@@ -892,7 +892,7 @@
 
             <!-- Bottom Bar -->
             <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30 font-light">
-                <p>Â© {{ date('Y') }} Pemerintah Desa Jambelaer Â· Kecamatan Dawuan Â· Kabupaten Subang</p>
+                <p>&copy; {{ date('Y') }} Pemerintah Desa Jambelaer &middot; Kecamatan Dawuan &middot; Kabupaten Subang</p>
                 <div class="flex items-center divide-x divide-white/10 text-white/25">
                     <a href="#" class="hover:text-sand-400 transition-colors pr-4">Kebijakan Privasi</a>
                     <a href="#" class="hover:text-sand-400 transition-colors px-4">Syarat &amp; Ketentuan</a>

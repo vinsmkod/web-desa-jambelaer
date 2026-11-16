@@ -103,35 +103,26 @@ Route::get('/budaya/{slug}', function ($slug) {
                 'title' => 'Ruwatan Bumi (Hajat Bumi)',
                 'kategori' => 'Upacara Adat',
                 'excerpt' => 'Upacara adat tanda syukur hasil bumi pertanian desa yang melimpah.',
-                'desc' => 'Tradisi Ruwatan Bumi diadakan setahun sekali setelah panen raya sebagai wujud syukur masyarakat Desa Jambelaer.',
-                'img_url' => asset('uploads/img/budaya.webp'),
+                'desc' => 'Tradisi Ruwatan Bumi (atau Hajat Bumi) diadakan setahun sekali setelah panen raya sebagai wujud syukur masyarakat Desa Jambelaer kepada Tuhan Yang Maha Esa atas kelimpahan hasil bumi pertanian. Upacara adat diisi dengan mengarak tumpeng besar, doa bersama para sepuh desa, pagelaran wayang golek, serta saling bertukar hidangan makanan antar tetangga untuk mempererat silaturahmi gotong royong.',
+                'img_url' => asset('uploads/budaya/budaya_1785592627_6a6dfb33c94c1.jpg'),
             ],
-            'kesenian-sisingaan' => [
-                'id' => 2,
-                'slug' => 'kesenian-sisingaan',
-                'title' => 'Kesenian Sisingaan',
-                'kategori' => 'Seni Pertunjukan',
-                'excerpt' => 'Atraksi budaya khas Subang pemacu semangat kebersamaan rakyat.',
-                'desc' => 'Kesenian Sisingaan adalah pertunjukan boneka singa raksasa khas Kabupaten Subang.',
-                'img_url' => asset('uploads/img/budaya.webp'),
-            ],
-            'pencak-silat-tradisional' => [
-                'id' => 3,
-                'slug' => 'pencak-silat-tradisional',
-                'title' => 'Pencak Silat Tradisional',
-                'kategori' => 'Seni Bela Diri',
-                'excerpt' => 'Pelatihan fisik dan spiritual bela diri Sunda yang menjunjung persaudaraan.',
-                'desc' => 'Bela diri warisan Sunda untuk melatih ketahanan fisik dan kehalusan budi pekerti.',
-                'img_url' => asset('uploads/img/budaya.webp'),
+            'musik-tradisional-tutunggulan' => [
+                'id' => 5,
+                'slug' => 'musik-tradisional-tutunggulan',
+                'title' => 'Musik Tradisional Tutunggulan',
+                'kategori' => 'Musik Tradisional',
+                'excerpt' => 'Seni menabuh lesung padi tradisional menghasilkan harmoni ritmis yang indah.',
+                'desc' => 'Tutunggulan adalah salah satu kesenian musik tradisional khas Sunda yang menggunakan alat musik berupa alu dan lesung kayu pembumbung padi. Alat musik ini dimainkan dengan cara dipukul sehingga menghasilkan irama ritmis yang harmonis dan penuh semangat.',
+                'img_url' => asset('uploads/budaya/budaya_1785592504_6a6dfab8a22e4.jpeg'),
             ],
             'milangkala-karnaval-desa' => [
-                'id' => 4,
+                'id' => 11,
                 'slug' => 'milangkala-karnaval-desa',
                 'title' => 'Milangkala & Karnaval Desa',
                 'kategori' => 'Festival Tahunan',
                 'excerpt' => 'Peringatan hari lahir desa yang diramaikan pawai budaya kreasi warga.',
-                'desc' => 'Milangkala dirayakan meriah setiap tahun dengan karnaval budaya.',
-                'img_url' => asset('uploads/img/budaya.webp'),
+                'desc' => 'Milangkala atau hari jadi Desa Jambelaer dirayakan meriah setiap tahun dengan karnaval budaya. Setiap dusun bergotong royong membuat hiasan replika hasil bumi, memakai pakaian adat sunda pengantin atau kebaya, serta memamerkan kesenian kreasi masing-masing dusun dalam parade keliling sepanjang jalan desa.',
+                'img_url' => asset('uploads/budaya/budaya_1788695818_6a9d550a42877.png'),
             ],
         ];
 
@@ -149,10 +140,9 @@ Route::get('/budaya/{slug}', function ($slug) {
         $rekomendasi = BudayaModel::where('slug', '!=', $slug)->orderBy('urutan')->take(3)->get();
     } else {
         $allFallbacks = [
-            'ruwatan-bumi-hajat-bumi' => (object)['id' => 1, 'slug' => 'ruwatan-bumi-hajat-bumi', 'title' => 'Ruwatan Bumi', 'kategori' => 'Upacara Adat', 'img_url' => asset('uploads/img/budaya.webp'), 'excerpt' => 'Upacara adat tanda syukur hasil bumi.'],
-            'kesenian-sisingaan'      => (object)['id' => 2, 'slug' => 'kesenian-sisingaan', 'title' => 'Seni Sisingaan', 'kategori' => 'Seni Pertunjukan', 'img_url' => asset('uploads/img/budaya.webp'), 'excerpt' => 'Atraksi budaya khas Subang.'],
-            'pencak-silat-tradisional' => (object)['id' => 3, 'slug' => 'pencak-silat-tradisional', 'title' => 'Pencak Silat', 'kategori' => 'Seni Bela Diri', 'img_url' => asset('uploads/img/budaya.webp'), 'excerpt' => 'Bela diri Sunda warisan budaya.'],
-            'milangkala-karnaval-desa' => (object)['id' => 4, 'slug' => 'milangkala-karnaval-desa', 'title' => 'Milangkala Desa', 'kategori' => 'Festival Tahunan', 'img_url' => asset('uploads/img/budaya.webp'), 'excerpt' => 'Peringatan hari lahir desa.'],
+            'ruwatan-bumi-hajat-bumi'      => (object)['id' => 1, 'slug' => 'ruwatan-bumi-hajat-bumi', 'title' => 'Ruwatan Bumi (Hajat Bumi)', 'kategori' => 'Upacara Adat', 'img_url' => asset('uploads/budaya/budaya_1785592627_6a6dfb33c94c1.jpg'), 'excerpt' => 'Upacara adat tanda syukur hasil bumi.'],
+            'musik-tradisional-tutunggulan' => (object)['id' => 5, 'slug' => 'musik-tradisional-tutunggulan', 'title' => 'Musik Tradisional Tutunggulan', 'kategori' => 'Musik Tradisional', 'img_url' => asset('uploads/budaya/budaya_1785592504_6a6dfab8a22e4.jpeg'), 'excerpt' => 'Seni menabuh lesung padi tradisional.'],
+            'milangkala-karnaval-desa'      => (object)['id' => 11, 'slug' => 'milangkala-karnaval-desa', 'title' => 'Milangkala & Karnaval Desa', 'kategori' => 'Festival Tahunan', 'img_url' => asset('uploads/budaya/budaya_1788695818_6a9d550a42877.png'), 'excerpt' => 'Peringatan hari lahir desa.'],
         ];
         unset($allFallbacks[$slug]);
         $rekomendasi = array_values($allFallbacks);

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Budaya Desa Jambelaer | Kesenian dan Tradisi Lokal')
-@section('meta_desc', 'Kenali kekayaan seni dan tradisi budaya Desa Jambelaer – Ruwatan Bumi, Sisingaan, Pencak Silat, dan Karnaval Milangkala khas Kecamatan Dawuan, Kabupaten Subang.')
+@section('meta_desc', 'Kenali kekayaan seni dan tradisi budaya Desa Jambelaer – Ruwatan Bumi, Musik Tradisional Tutunggulan, dan Milangkala & Karnaval Desa khas Kecamatan Dawuan, Kabupaten Subang.')
 
 @push('schema')
 <script type="application/ld+json">
@@ -60,7 +60,7 @@
         </div>
 
         <!-- Culture Grid -->
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($budayas as $index => $b)
             <a href="{{ route('budaya.detail', $b->slug ?: $b->budaya_id) }}" class="group relative overflow-hidden rounded-xl h-[420px] shadow-sm border border-stone-200 block transition-all duration-300 hover:border-forest-300 hover:shadow-md reveal-fade-up" style="transition-delay: {{ ($index % 4) * 80 }}ms">
                 <img src="{{ $b->img_url }}"

@@ -369,60 +369,31 @@ class DatabaseSeeder extends Seeder
         $budayas = [
             [
                 'title'    => 'Ruwatan Bumi (Hajat Bumi)',
+                'slug'     => 'ruwatan-bumi-hajat-bumi',
                 'kategori' => 'Upacara Adat',
                 'excerpt'  => 'Upacara adat tanda syukur hasil bumi pertanian desa yang melimpah.',
                 'desc'     => 'Tradisi Ruwatan Bumi (atau Hajat Bumi) diadakan setahun sekali setelah panen raya sebagai wujud syukur masyarakat Desa Jambelaer kepada Tuhan Yang Maha Esa atas kelimpahan hasil bumi pertanian. Upacara adat diisi dengan mengarak tumpeng besar, doa bersama para sepuh desa, pagelaran wayang golek, serta saling bertukar hidangan makanan antar tetangga untuk mempererat silaturahmi gotong royong.',
-                'img'      => '/uploads/img/budaya.webp',
+                'img'      => '/uploads/budaya/budaya_1785592627_6a6dfb33c94c1.jpg',
                 'urutan'   => 1,
             ],
             [
-                'title'    => 'Kesenian Sisingaan',
-                'kategori' => 'Seni Pertunjukan',
-                'excerpt'  => 'Atraksi budaya khas Subang pemacu semangat kebersamaan rakyat.',
-                'desc'     => 'Kesenian Sisingaan adalah pertunjukan boneka singa raksasa khas Kabupaten Subang yang ditunggangi anak-anak lalu diusung oleh para pemuda gagah sambil menari mengikuti irama tabuhan kendang pencak silat. Pertunjukan ini sering dijumpai dalam upacara khitanan anak atau perayaan hari besar desa (Milangkala), melambangkan semangat persatuan, patriotisme, dan sukacita kebersamaan warga.',
-                'img'      => '/uploads/img/budaya.webp',
+                'title'    => 'Musik Tradisional Tutunggulan',
+                'slug'     => 'musik-tradisional-tutunggulan',
+                'kategori' => 'Musik Tradisional',
+                'excerpt'  => 'Seni menabuh lesung padi tradisional menghasilkan harmoni ritmis yang indah.',
+                'desc'     => "Tutunggulan adalah salah satu kesenian musik tradisional khas Sunda yang menggunakan alat musik berupa alu dan lesung kayu pembumbung padi. Alat musik ini dimainkan dengan cara dipukul sehingga menghasilkan irama ritmis yang harmonis dan penuh semangat. Dahulu, bunyi tutunggulan digunakan sebagai sarana komunikasi masyarakat, seperti mengumpulkan warga atau memberikan tanda pada saat-saat tertentu. Seiring perkembangan zaman, Tutunggulan berkembang menjadi pertunjukan seni yang ditampilkan dalam berbagai acara adat, peringatan hari besar, festival budaya, hingga penyambutan tamu kehormatan.\r\n\r\nDi Desa Jambelaer, kesenian Tutunggulan menjadi salah satu warisan budaya yang terus dijaga dan dilestarikan oleh masyarakat. Berbagai generasi, mulai dari para pelaku seni hingga generasi muda, aktif mengikuti latihan dan pementasan sebagai bentuk upaya mempertahankan identitas budaya lokal. Melalui pelestarian Tutunggulan, masyarakat Desa Jambelaer tidak hanya menjaga tradisi leluhur, tetapi juga memperkenalkan kekayaan budaya daerah kepada masyarakat luas sebagai aset budaya yang bernilai sejarah, edukasi, dan pariwisata.",
+                'img'      => '/uploads/budaya/budaya_1785592504_6a6dfab8a22e4.jpeg',
                 'urutan'   => 2,
             ],
             [
-                'title'    => 'Pencak Silat Tradisional',
-                'kategori' => 'Seni Bela Diri',
-                'excerpt'  => 'Pelatihan fisik dan spiritual bela diri Sunda yang menjunjung persaudaraan.',
-                'desc'     => 'Sebagai bentuk pelestarian bela diri warisan Sunda, Desa Jambelaer memiliki padepokan pencak silat lokal tempat berkumpulnya pemuda untuk melatih ketahanan fisik, konsentrasi mental, dan kehalusan budi pekerti. Dengan iringan musik terompet Sunda dan kendang, gerakan jurus silat diperagakan dalam pergelaran milangkala desa.',
-                'img'      => '/uploads/img/budaya.webp',
-                'urutan'   => 3,
-            ],
-            [
                 'title'    => 'Milangkala & Karnaval Desa',
+                'slug'     => 'milangkala-karnaval-desa',
                 'kategori' => 'Festival Tahunan',
                 'excerpt'  => 'Peringatan hari lahir desa yang diramaikan pawai budaya kreasi warga.',
                 'desc'     => 'Milangkala atau hari jadi Desa Jambelaer dirayakan meriah setiap tahun dengan karnaval budaya. Setiap dusun bergotong royong membuat hiasan replika hasil bumi, memakai pakaian adat sunda pengantin atau kebaya, serta memamerkan kesenian kreasi masing-masing dusun dalam parade keliling sepanjang jalan desa.',
-                'img'      => '/uploads/img/budaya.webp',
-                'urutan'   => 4,
+                'img'      => '/uploads/budaya/budaya_1788695818_6a9d550a42877.png',
+                'urutan'   => 3,
             ],
-            [
-                'title'    => 'Musik Tradisional Tutunggulan',
-                'kategori' => 'Musik Tradisional',
-                'excerpt'  => 'Seni menabuh lesung padi tradisional menghasilkan harmoni ritmis yang indah.',
-                'desc'     => 'Musik Tradisional Tutunggulan adalah kesenian musik tradisional khas Jawa Barat berupa ketukan ritmis dari benturan alu dan lesung kayu pembumbung padi. Dulu digunakan sebagai penanda waktu panen atau pesta rakyat, kini dilestarikan sebagai wujud kebersamaan, gotong royong, serta ungkapan rasa syukur masyarakat agraris atas melimpahnya hasil pertanian desa.',
-                'img'      => '/uploads/img/budaya.webp',
-                'urutan'   => 5,
-            ],
-            [
-                'title'    => 'Kridatani',
-                'kategori' => 'Tari Tradisional',
-                'excerpt'  => 'Tarian kolosal petani Sunda yang melambangkan kemandirian pangan desa.',
-                'desc'     => 'Kridatani merupakan seni tari tradisional yang secara filosofis menggambarkan gerak gerik petani Sunda mulai dari mengolah sawah, menanam padi, merawat tanaman, hingga memanen bersama-sama. Tarian ini dimainkan secara berkelompok dengan iringan kendang dan suling Sunda, melambangkan etos kerja tinggi, kemandirian pangan, serta rasa syukur agraris.',
-                'img'      => '/uploads/img/budaya.webp',
-                'urutan'   => 6,
-            ],
-            [
-                'title'    => 'Musik Marawis',
-                'kategori' => 'Seni Religi',
-                'excerpt'  => 'Seni rebana dengan perpaduan selawat dan tabuhan perkusi rohani islami.',
-                'desc'     => 'Musik Marawis adalah salah satu kesenian islami bernuansa rohani agung yang memadukan lagu pujian selawat kepada Nabi Muhammad SAW dengan ketukan ritmis dari seperangkat instrumen perkusi tradisional (hajir, marawis, dumbuk). Kesenian rohani ini tumbuh subur di tengah pemuda-pemudi Desa Jambelaer dan selalu tampil memeriahkan hari-hari besar keagamaan islam di desa.',
-                'img'      => '/uploads/img/budaya.webp',
-                'urutan'   => 7,
-            ]
         ];
 
         foreach ($budayas as $b) {
@@ -467,7 +438,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($beritaList as $br) {
-            BeritaModel::updateOrCreate(['slug' => $br['slug']], $br);
+            BeritaModel::firstOrCreate(['slug' => $br['slug']], $br);
         }
 
         // ── Wisata ──────────────────────────────────────────────────────────
