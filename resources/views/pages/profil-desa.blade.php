@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Desa Jambelaer | Kecamatan Dawuan, Kabupaten Subang')
-@section('meta_desc', 'Profil lengkap Desa Jambelaer â€“ sejarah desa, visi misi, sambutan kepala desa, potensi wilayah, dan struktur pemerintahan desa di Kecamatan Dawuan, Kabupaten Subang, Jawa Barat.')
+@section('meta_desc', 'Profil lengkap Desa Jambelaer – sejarah desa, visi misi, sambutan kepala desa, potensi wilayah, dan struktur pemerintahan desa di Kecamatan Dawuan, Kabupaten Subang, Jawa Barat.')
 @section('og_image', asset('uploads/img/sawah.jpeg'))
 
 @push('schema')
@@ -29,9 +29,7 @@
 
 @section('content')
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     PAGE HEADER BANNER & BREADCRUMB
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- PAGE HEADER BANNER & BREADCRUMB --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -48,16 +46,14 @@
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
         <span class="section-label !bg-white/10 !text-sand-300 !border-white/20">Profil Desa</span>
         <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-3">Mengenal Desa Jambelaer</h1>
-        <p class="text-xs sm:text-sm text-white/70 mt-2 font-light max-w-md">Kecamatan Dawuan â€¢ Kabupaten Subang â€¢ Jawa Barat</p>
+        <p class="text-xs sm:text-sm text-white/70 mt-2 font-light max-w-md">Kecamatan Dawuan • Kabupaten Subang • Jawa Barat</p>
     </div>
 </div>
 
 <div class="bg-white pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-             SEJARAH DESA â€” Timeline Visual
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- SEJARAH DESA - Timeline Visual --}}
         <div id="sejarah" class="py-16 border-b border-stone-100 reveal-on-scroll scroll-mt-24">
             <div class="grid lg:grid-cols-12 gap-10 items-start">
                 {{-- Left: Label --}}
@@ -104,9 +100,7 @@
             </div>
         </div>
 
-        {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-             SAMBUTAN KEPALA DESA
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- SAMBUTAN KEPALA DESA --}}
         <div id="sambutan" class="py-16 border-b border-stone-100 reveal-on-scroll scroll-mt-24">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 {{-- Photo --}}
@@ -177,9 +171,7 @@
             </div>
         </div>
 
-        {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-             INFORMASI DESA â€” 3 Kartu
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- INFORMASI DESA - 3 Kartu --}}
         <div id="data-desa" class="py-16 border-b border-stone-100 reveal-on-scroll delay-100 scroll-mt-24">
             <div class="text-center mb-10">
                 <span class="section-label">Profil Wilayah</span>
@@ -205,19 +197,19 @@
 
                     <div class="grid grid-cols-2 gap-2">
                         <div class="bg-stone-50 rounded-lg p-3 border border-stone-100">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">â†‘ Utara</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">&uarr; Utara</span>
                             <span class="text-xs font-semibold text-forest-900">{{ $profil['batas_utara'] }}</span>
                         </div>
                         <div class="bg-stone-50 rounded-lg p-3 border border-stone-100">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">â†’ Timur</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">&rarr; Timur</span>
                             <span class="text-xs font-semibold text-forest-900">{{ $profil['batas_timur'] }}</span>
                         </div>
                         <div class="bg-stone-50 rounded-lg p-3 border border-stone-100">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">â†“ Selatan</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">&darr; Selatan</span>
                             <span class="text-xs font-semibold text-forest-900">{{ $profil['batas_selatan'] }}</span>
                         </div>
                         <div class="bg-stone-50 rounded-lg p-3 border border-stone-100">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">â† Barat</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">&larr; Barat</span>
                             <span class="text-xs font-semibold text-forest-900">{{ $profil['batas_barat'] }}</span>
                         </div>
                     </div>
@@ -264,9 +256,7 @@
             </div>
         </div>
 
-        {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-             VISI & MISI â€” Side by Side Panel
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- VISI & MISI - Side by Side Panel --}}
         <div id="visi-misi" class="py-16 border-b border-stone-100 reveal-on-scroll delay-200 scroll-mt-24">
             <div class="text-center mb-10">
                 <span class="section-label">Arah Pembangunan</span>
@@ -314,9 +304,7 @@
             </div>
         </div>
 
-        {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-             STRUKTUR ORGANISASI â€” DIPINDAHKAN KE HALAMAN TERPISAH (/struktur-desa)
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- STRUKTUR ORGANISASI - DIPINDAHKAN KE HALAMAN TERPISAH (/struktur-desa) --}}
         <div class="py-16 border-b border-stone-100 reveal-on-scroll delay-300">
             <div class="bg-gradient-to-br from-forest-50 to-sand-50 border border-forest-100 rounded-3xl p-8 sm:p-12 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-forest-800 text-sand-300 flex items-center justify-center mx-auto mb-5">
@@ -333,9 +321,7 @@
             </div>
         </div>
 
-        {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-             PETA LOKASI
-        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- PETA LOKASI --}}
         <div id="peta" class="py-14 reveal-on-scroll scroll-mt-24">
             <div class="text-center mb-8">
                 <span class="section-label">Peta Wilayah</span>

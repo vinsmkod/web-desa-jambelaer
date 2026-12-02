@@ -7,7 +7,7 @@
 
 @section('content')
 
-{{-- ── Stats Row ──────────────────────────────────────────────────────── --}}
+{{-- Stats Row --}}
 @php
     $totalAktif    = $allProduk->where('is_active', true)->count();
     $totalJenis    = $allProduk->whereNotNull('jenis')->groupBy('jenis')->count();
@@ -33,7 +33,7 @@
     </div>
 </div>
 
-{{-- ── Header Actions ──────────────────────────────────────────────────── --}}
+{{-- Header Actions --}}
 <div class="flex items-center justify-between mb-4">
     <p class="text-slate-500 text-sm">{{ $allProduk->count() }} produk terdaftar</p>
     <a href="{{ route('admin.produk.create') }}" class="btn-primary">
@@ -42,7 +42,7 @@
     </a>
 </div>
 
-{{-- ── Table ───────────────────────────────────────────────────────────── --}}
+{{-- Table --}}
 <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
     @if($produk->isEmpty())
     <div class="flex flex-col items-center justify-center py-20 text-slate-400">
@@ -170,7 +170,7 @@
     @endif
 </div>
 
-{{-- ── Info Kelompok Jenis ─────────────────────────────────────────────── --}}
+{{-- Info Kelompok Jenis --}}
 @php $jenisGroups = $allProduk->whereNotNull('jenis')->groupBy('jenis'); @endphp
 @if($jenisGroups->isNotEmpty())
 <div class="mt-6 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">

@@ -18,9 +18,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     PAGE HEADER BANNER & BREADCRUMB
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Page Header Banner & Breadcrumb --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -43,9 +41,7 @@
 <div class="bg-white pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- ══════════════════════════════════════════════════════════
-             KONTAK INFO STRIP
-        ══════════════════════════════════════════════════════════ --}}
+        {{-- Kontak Info Strip --}}
         <div class="py-10 border-b border-stone-100">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="flex items-start gap-4 p-4 sm:p-5 bg-forest-50 border border-forest-100 rounded-xl">
@@ -87,9 +83,7 @@
             </div>
         </div>
 
-        {{-- ══════════════════════════════════════════════════════════
-             4 SERVICE CARDS — 4 Modul Layanan Terpisah
-        ══════════════════════════════════════════════════════════ --}}
+        {{-- 4 Service Cards — 4 Modul Layanan Terpisah --}}
         <div id="layanan-hub" class="py-12 border-b border-stone-100 reveal-on-scroll">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="section-label">Pilihan Layanan Digital</span>
@@ -174,9 +168,7 @@
         </div>
 
 
-        {{-- ══════════════════════════════════════════════════════════
-             PANDUAN LAYANAN & INFORMASI KANTOR
-        ══════════════════════════════════════════════════════════ --}}
+        {{-- Panduan Layanan & Informasi Kantor --}}
         <div id="panduan-layanan" class="py-14 grid lg:grid-cols-12 gap-8 items-start reveal-on-scroll scroll-mt-20">
 
             {{-- Kolom Kiri: Panduan Prosedur Pelayanan --}}
@@ -387,9 +379,7 @@
             </div>
         </div>
 
-        {{-- ══════════════════════════════════════════════════════════
-             MAPS
-        ══════════════════════════════════════════════════════════ --}}
+        {{-- Maps --}}
         <div class="py-14 border-t border-stone-100 reveal-on-scroll delay-100">
             <div class="text-center mb-8">
                 <span class="section-label">Peta Lokasi</span>

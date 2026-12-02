@@ -28,9 +28,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     PAGE HEADER BANNER & BREADCRUMB
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Page Header Banner & Breadcrumb --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -59,9 +57,7 @@
             <div class="section-divider"></div>
         </div>
 
-        {{-- ══════════════════════════════════════════════════════════════════
-             CATEGORY FILTERS
-             ══════════════════════════════════════════════════════════════════ --}}
+        {{-- Category Filters --}}
         <div class="flex flex-wrap items-center justify-center gap-2 mb-10 reveal-on-scroll">
             <button onclick="filterCategory('all')" id="btn-cat-all" class="filter-btn active-filter px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-full border border-stone-200 hover:border-forest-500 hover:text-forest-800 transition-all cursor-pointer">
                 Semua Wisata
@@ -73,9 +69,7 @@
             @endforeach
         </div>
 
-        {{-- ══════════════════════════════════════════════════════════════════
-             WISATA GRID
-             ══════════════════════════════════════════════════════════════════ --}}
+        {{-- Wisata Grid --}}
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="wisata-grid">
             @forelse($wisatas as $index => $w)
             <div class="wisata-card card-village overflow-hidden flex flex-col h-full reveal-fade-up" style="transition-delay: {{ ($index % 3) * 100 }}ms" data-category="{{ $w->kategori }}">

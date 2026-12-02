@@ -29,9 +29,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     PAGE HEADER BANNER & BREADCRUMB
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Page Header Banner & Breadcrumb --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -55,9 +53,7 @@
 <div class="bg-white pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- ══════════════════════════════════════════════════════════
-             STRUKTUR ORGANISASI DESA — DINAMIS (dikelola admin)
-        ═════════════════════════════════════════════════════════════ --}}
+        {{-- Struktur Organisasi Desa — Dinamis (dikelola Admin) --}}
         @php
         $kepalaDesa = $struktur->first();
         $jajaranDesa = $struktur->slice(1);

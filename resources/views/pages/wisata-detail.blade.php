@@ -126,9 +126,7 @@
                     @endforeach
                 </div>
 
-                {{-- ══════════════════════════════════════════════════════════════════
-                     MAPS IFRAME EMBED
-                     ══════════════════════════════════════════════════════════════════ --}}
+                {{-- Maps Iframe Embed --}}
                 @if($wisata->maps_iframe)
                 <div class="space-y-3 pt-6 border-t border-stone-100">
                     <h3 class="font-display font-bold text-stone-800 text-base flex items-center gap-2">

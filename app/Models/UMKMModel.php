@@ -75,7 +75,7 @@ class UMKMModel extends Model
         return asset('uploads/img/DESA_JAMBELAER.png');
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
 
     /**
      * User (admin) yang membuat/mengelola data produk ini.
@@ -86,7 +86,7 @@ class UMKMModel extends Model
     }
 
     /**
-     * Data pendaftaran UMKM yang menjadi asal usul produk ini (modul baru).
+     * Data pendaftaran UMKM yang menjadi asal usul produk ini.
      */
     public function pendaftaranUmkm(): BelongsTo
     {

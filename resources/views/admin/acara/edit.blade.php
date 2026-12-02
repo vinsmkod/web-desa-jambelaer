@@ -41,7 +41,7 @@
         @csrf
         @method('PUT')
 
-        {{-- ── 1. Informasi Utama Acara ── --}}
+        {{-- 1. Informasi Utama Acara --}}
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
             <h3 class="font-display font-bold text-slate-900 text-sm mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
                 <i data-lucide="calendar" class="w-4 h-4 text-forest-700"></i>
@@ -99,7 +99,7 @@
             </div>
         </div>
 
-        {{-- ── 2. Penyelenggara & Kontak ── --}}
+        {{-- 2. Penyelenggara & Kontak --}}
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
             <h3 class="font-display font-bold text-slate-900 text-sm mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
                 <i data-lucide="users" class="w-4 h-4 text-forest-700"></i>
@@ -144,79 +144,47 @@
             </div>
         </div>
 
-        {{-- ── 3. Media & Berkas Acara ── --}}
+        {{-- 3. Media & Berkas Acara --}}
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
             <h3 class="font-display font-bold text-slate-900 text-sm mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
                 <i data-lucide="image" class="w-4 h-4 text-forest-700"></i>
-                Foto / Banner Poster & Berkas PDF
+                Foto Poster / Banner Acara
             </h3>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <!-- Foto Banner Acara -->
-                <div>
-                    <label class="form-label">
-                        Foto Poster / Banner Acara
-                    </label>
-                    @php
-                        $currentPhoto = null;
-                        if ($pesan->foto_bukti) {
-                            $currentPhoto = (str_starts_with($pesan->foto_bukti, 'http') || str_starts_with($pesan->foto_bukti, '/'))
-                                ? asset($pesan->foto_bukti)
-                                : \Illuminate\Support\Facades\Storage::url($pesan->foto_bukti);
-                        }
-                    @endphp
+            <div>
+                <label class="form-label">
+                    Foto Poster / Banner Acara
+                </label>
+                @php
+                    $currentPhoto = null;
+                    if ($pesan->foto_bukti) {
+                        $currentPhoto = (str_starts_with($pesan->foto_bukti, 'http') || str_starts_with($pesan->foto_bukti, '/'))
+                            ? asset($pesan->foto_bukti)
+                            : \Illuminate\Support\Facades\Storage::url($pesan->foto_bukti);
+                    }
+                @endphp
 
-                    <div class="border-2 border-dashed border-slate-200 hover:border-forest-400 rounded-2xl p-4 text-center transition-all bg-slate-50/50">
-                        <input type="file" name="foto_bukti" id="foto_bukti_input" accept="image/jpeg,image/png,image/jpg,image/webp"
-                               class="hidden" onchange="previewAcaraImage(this)">
-                        <label for="foto_bukti_input" class="cursor-pointer block">
-                            <div id="image_preview_box" class="{{ $currentPhoto ? '' : 'hidden' }} mb-3">
-                                <img id="image_preview" src="{{ $currentPhoto ?? '' }}" alt="Preview Poster" class="w-full h-40 object-cover rounded-xl mx-auto shadow-xs border border-slate-200">
-                                <span class="text-[11px] text-forest-700 font-bold block mt-2">Klik untuk mengganti gambar</span>
-                            </div>
-                            <div id="image_placeholder" class="{{ $currentPhoto ? 'hidden' : '' }} py-4">
-                                <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center mx-auto mb-2 border border-forest-100">
-                                    <i data-lucide="upload" class="w-5 h-5"></i>
-                                </div>
-                                <span class="text-xs font-bold text-slate-700 block">Unggah Banner Baru</span>
-                                <span class="text-[11px] text-slate-400 block mt-0.5">JPG, PNG, atau WEBP (Maks 4MB)</span>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Dokumen PDF Proposal -->
-                <div>
-                    <label class="form-label">
-                        Dokumen Surat / Proposal Acara (PDF)
-                    </label>
-                    <div class="border-2 border-dashed border-slate-200 hover:border-forest-400 rounded-2xl p-4 text-center transition-all bg-slate-50/50">
-                        <input type="file" name="dokumen_lampiran" id="pdf_input" accept="application/pdf"
-                               class="hidden" onchange="previewPdfFilename(this)">
-                        <label for="pdf_input" class="cursor-pointer block py-4">
-                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-2 border border-rose-100">
-                                <i data-lucide="file-text" class="w-5 h-5"></i>
-                            </div>
-                            <span id="pdf_label" class="text-xs font-bold text-slate-700 block">
-                                {{ $pesan->dokumen_lampiran ? 'Proposal Terlampir (Klik ganti PDF)' : 'Pilih Dokumen PDF' }}
-                            </span>
-                            <span class="text-[11px] text-slate-400 block mt-0.5">Format .PDF (Maks 10MB)</span>
-                        </label>
-                    </div>
-
-                    @if($pesan->dokumen_lampiran)
-                        <div class="mt-2 text-center">
-                            <a href="{{ \Illuminate\Support\Facades\Storage::url($pesan->dokumen_lampiran) }}" target="_blank"
-                               class="inline-flex items-center gap-1 text-xs text-rose-600 hover:underline font-semibold">
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka file PDF saat ini
-                            </a>
+                <div class="border-2 border-dashed border-slate-200 hover:border-forest-400 rounded-2xl p-4 text-center transition-all bg-slate-50/50">
+                    <input type="file" name="foto_bukti" id="foto_bukti_input" accept="image/jpeg,image/png,image/jpg,image/webp"
+                           class="hidden" onchange="previewAcaraImage(this)">
+                    <label for="foto_bukti_input" class="cursor-pointer block">
+                        <div id="image_preview_box" class="{{ $currentPhoto ? '' : 'hidden' }} mb-3">
+                            <img id="image_preview" src="{{ $currentPhoto ?? '' }}" alt="Preview Poster" class="w-full max-h-64 object-cover rounded-xl mx-auto shadow-xs border border-slate-200">
+                            <span class="text-[11px] text-forest-700 font-bold block mt-2">Klik untuk mengganti gambar</span>
                         </div>
-                    @endif
+                        <div id="image_placeholder" class="{{ $currentPhoto ? 'hidden' : '' }} py-6">
+                            <div class="w-12 h-12 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center mx-auto mb-2 border border-forest-100">
+                                <i data-lucide="upload" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 block">Unggah Banner Baru</span>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">JPG, PNG, atau WEBP (Maks 4MB)</span>
+                        </div>
+                    </label>
                 </div>
             </div>
         </div>
 
-        {{-- ── 4. Status & Publikasi ── --}}
+        {{-- 4. Status & Publikasi --}}
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
             <h3 class="font-display font-bold text-slate-900 text-sm mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
                 <i data-lucide="globe" class="w-4 h-4 text-forest-700"></i>
@@ -259,7 +227,7 @@
             </div>
         </div>
 
-        {{-- ── Submit Actions ── --}}
+        {{-- Submit Actions --}}
         <div class="flex items-center justify-end gap-3 pt-2">
             <a href="{{ route('admin.acara.show', $pesan) }}" class="btn-secondary text-xs">
                 Batal
@@ -283,12 +251,6 @@
                 document.getElementById('image_placeholder').classList.add('hidden');
             }
             reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function previewPdfFilename(input) {
-        if (input.files && input.files[0]) {
-            document.getElementById('pdf_label').textContent = input.files[0].name;
         }
     }
 </script>

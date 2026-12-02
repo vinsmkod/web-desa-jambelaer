@@ -28,9 +28,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     PAGE HEADER BANNER & BREADCRUMB
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Page Header Banner & Breadcrumb --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -53,14 +51,14 @@
 <div class="bg-white pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- ── Filter Buttons ── --}}
+        {{-- Filter Buttons --}}
         <div class="flex flex-wrap justify-center gap-2 py-10 reveal-on-scroll delay-100">
             <button class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all duration-300 bg-forest-800 text-white shadow-sm border border-forest-800" data-filter="all">Semua</button>
             <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all duration-300 bg-white text-stone-600 border border-stone-200 hover:border-forest-300" data-filter="makanan">Makanan</button>
             <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all duration-300 bg-white text-stone-600 border border-stone-200 hover:border-forest-300" data-filter="kerajinan">Kerajinan</button>
         </div>
 
-        {{-- ── Products Grid ── --}}
+        {{-- Products Grid --}}
         <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-on-scroll delay-200">
 
             {{-- Jenis Group Cards (e.g. Opak) --}}

@@ -20,7 +20,7 @@ class SitemapController extends Controller
         $siteUrl = rtrim(config('app.url', 'https://desajambelaer.sainzlab.my.id'), '/');
         $now     = now()->toAtomString();
 
-        // ── Halaman Statis Publik ─────────────────────────────────────────────
+        // Halaman Statis Publik
         $staticPages = [
             ['url' => '/',             'priority' => '1.0', 'changefreq' => 'weekly'],
             ['url' => '/tentang-kami', 'priority' => '0.8', 'changefreq' => 'monthly'],
@@ -33,13 +33,13 @@ class SitemapController extends Controller
             ['url' => '/layanan',      'priority' => '0.7', 'changefreq' => 'monthly'],
         ];
 
-        // ── Berita Published ──────────────────────────────────────────────────
+        // Berita Published
         $beritas = BeritaModel::where('is_published', true)
             ->select('slug', 'updated_at')
             ->orderBy('published_at', 'desc')
             ->get();
 
-        // ── Produk UMKM Aktif ─────────────────────────────────────────────────
+        // Produk UMKM Aktif
         $produkList = UMKMModel::where('is_active', true)
             ->select('slug', 'jenis', 'updated_at')
             ->orderBy('urutan')
@@ -48,24 +48,24 @@ class SitemapController extends Controller
         // Jenis UMKM unik untuk URL /umkm/jenis/{jenis}
         $jenisUnik = $produkList->whereNotNull('jenis')->pluck('jenis')->unique()->values();
 
-        // ── Wisata Aktif ──────────────────────────────────────────────────────
+        // Wisata Aktif
         $wisataList = WisataModel::where('is_active', true)
             ->select('slug', 'updated_at')
             ->orderBy('urutan')
             ->get();
 
-        // ── Budaya ─────────────────────────────────────────────────────────────
+        // Budaya
         $budayaList = BudayaModel::select('budaya_id', 'slug', 'updated_at')
             ->orderBy('urutan')
             ->get();
 
-        // ── Galeri Aktif ──────────────────────────────────────────────────────
+        // Galeri Aktif
         $galeriList = GaleriModel::where('is_active', true)
             ->select('galeri_id', 'slug', 'updated_at')
             ->orderBy('urutan')
             ->get();
 
-        // ── Build XML ─────────────────────────────────────────────────────────
+        // Build XML
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' . "\n";
         $xml .= '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";

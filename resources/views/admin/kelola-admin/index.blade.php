@@ -74,9 +74,7 @@
         </nav>
     </div>
 
-    {{-- ══════════════════════════════════════════════════════════
-         TAB: PERANGKAT DESA
-    ══════════════════════════════════════════════════════════ --}}
+    {{-- Tab: Perangkat Desa --}}
     @if($activeTab === 'perangkat')
     <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -178,9 +176,7 @@
     </div>
     @endif
 
-    {{-- ══════════════════════════════════════════════════════════
-         TAB: MASYARAKAT
-    ══════════════════════════════════════════════════════════ --}}
+    {{-- Tab: Masyarakat --}}
     @if($activeTab === 'masyarakat')
     <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">

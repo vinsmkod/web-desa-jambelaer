@@ -18,9 +18,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     BREADCRUMB & HEADER
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Breadcrumb & Header --}}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -101,9 +99,7 @@
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
 
-            {{-- ══════════════════════════════════════════════════════════
-                 LEFT: FORMULIR PENDAFTARAN UMKM
-            ══════════════════════════════════════════════════════════ --}}
+            {{-- Left: Formulir Pendaftaran Umkm --}}
             <div class="lg:col-span-8 bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs">
                 
                 <div class="border-b border-stone-100 pb-5 mb-6">
@@ -251,9 +247,7 @@
                 </form>
             </div>
 
-            {{-- ══════════════════════════════════════════════════════════
-                 RIGHT: KEUNTUNGAN & ALUR KURASI
-            ══════════════════════════════════════════════════════════ --}}
+            {{-- Right: Keuntungan & Alur Kurasi --}}
             <div class="lg:col-span-4 space-y-6">
                 
                 {{-- Keuntungan Promosi Card --}}

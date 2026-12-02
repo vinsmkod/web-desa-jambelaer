@@ -13,7 +13,7 @@
 
 <div class="space-y-6">
 
-    {{-- ── Welcome Banner ──────────────────────────────────────────────── --}}
+    {{-- Welcome Banner --}}
     <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-800/20"
          style="background: linear-gradient(135deg, #0d2b1d 0%, #1a4731 50%, #245e3f 100%);">
         <div class="absolute -top-12 -right-12 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -47,7 +47,7 @@
         </div>
     </div>
 
-    {{-- ── Main KPI Cards (4 Grid) ─────────────────────────────────────── --}}
+    {{-- Main KPI Cards (4 Grid) --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
         {{-- Pengajuan Surat --}}
@@ -111,7 +111,7 @@
         </a>
     </div>
 
-    {{-- ── Sub Stats: Ringkasan Publik & Informasi ──────────────────────── --}}
+    {{-- Sub Stats: Ringkasan Publik & Informasi --}}
     <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
         <a href="{{ route('admin.produk.index') }}" class="flex items-center gap-3.5 bg-white border border-slate-200/80 rounded-xl px-4 py-3 hover:border-emerald-300 hover:bg-emerald-50/50 transition-all">
             <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
@@ -144,7 +144,7 @@
         </a>
     </div>
 
-    {{-- ── Main Content: Chart + Quick Actions ─────────────────────────── --}}
+    {{-- Main Content: Chart + Quick Actions --}}
     <div class="grid lg:grid-cols-3 gap-6">
 
         {{-- Chart Layanan Masuk --}}
@@ -234,7 +234,7 @@
         </div>
     </div>
 
-    {{-- ── Bottom Tables: Permohonan Layanan Terbaru & Produk Terbaru ────── --}}
+    {{-- Bottom Tables: Permohonan Layanan Terbaru & Produk Terbaru --}}
     <div class="grid lg:grid-cols-2 gap-6">
 
         {{-- Permohonan Layanan Terbaru --}}

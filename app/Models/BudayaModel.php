@@ -87,7 +87,7 @@ class BudayaModel extends Model
         return url('/budaya/' . $identifier);
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
 
     /**
      * User/Admin yang membuat data budaya ini.

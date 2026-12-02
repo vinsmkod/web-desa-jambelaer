@@ -18,9 +18,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     PAGE HEADER BANNER & BREADCRUMB
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Page Header Banner & Breadcrumb --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -43,7 +41,7 @@
 <div class="bg-white pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- ── Kalender Acara Timeline Section ── --}}
+        {{-- Kalender Acara Timeline Section --}}
         @if(isset($acaraPerBulan) && $acaraPerBulan->isNotEmpty())
         <div class="my-10 bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm reveal-on-scroll">
             <div class="flex items-center justify-between border-b border-stone-100 pb-5 mb-6">
@@ -100,7 +98,7 @@
         </div>
         @endif
 
-        {{-- ── Events Grid ── --}}
+        {{-- Events Grid --}}
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll delay-100 mt-10">
             @forelse($acaras as $a)
             <div class="bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group h-full hover:border-forest-200">

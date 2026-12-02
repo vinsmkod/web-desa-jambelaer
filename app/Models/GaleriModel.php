@@ -132,7 +132,7 @@ class GaleriModel extends Model
         ];
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
 
     /**
      * User/Admin yang membuat foto galeri ini.

@@ -50,7 +50,7 @@
         </nav>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-            {{-- ── Left / Main: Photo ── --}}
+            {{-- Left / Main: Photo --}}
             <div class="lg:col-span-8 space-y-6 reveal-on-scroll">
                 <div class="relative rounded-xl overflow-hidden shadow-sm border border-stone-200 bg-stone-900">
                     <img src="{{ $foto->foto_url }}"
@@ -95,7 +95,7 @@
                 </div>
             </div>
 
-            {{-- ── Right: Related Photos ── --}}
+            {{-- Right: Related Photos --}}
             <div class="lg:col-span-4 space-y-6 reveal-on-scroll delay-100">
                 <div class="bg-white border border-stone-200 rounded-xl p-6 shadow-sm">
                     <h2 class="font-display font-bold text-stone-800 text-sm mb-4 flex items-center">

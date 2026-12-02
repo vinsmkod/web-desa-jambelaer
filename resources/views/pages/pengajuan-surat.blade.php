@@ -18,9 +18,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     BREADCRUMB & HEADER
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Breadcrumb & Header --}}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -101,9 +99,7 @@
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
 
-            {{-- ══════════════════════════════════════════════════════════
-                 LEFT: FORMULIR PENGAJUAN
-            ══════════════════════════════════════════════════════════ --}}
+            {{-- Left: Formulir Pengajuan --}}
             <div class="lg:col-span-8 bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs">
                 
                 <div class="border-b border-stone-100 pb-5 mb-6">
@@ -328,9 +324,7 @@
                 </form>
             </div>
 
-            {{-- ══════════════════════════════════════════════════════════
-                 RIGHT: PANDUAN & ALUR PELAYANAN
-            ══════════════════════════════════════════════════════════ --}}
+            {{-- Right: Panduan & Alur Pelayanan --}}
             <div class="lg:col-span-4 space-y-5">
                 
                 {{-- Alur Pelayanan Card --}}
@@ -424,7 +418,7 @@
 
 @push('scripts')
 <script>
-    // ── Teks keterangan dokumen pendukung per kode surat ─────────────────────
+    // Keterangan dokumen pendukung per kode surat
     const keteranganPendukung = {
         'SKD'  : 'Dokumen pendukung domisili jika diperlukan.',
         'SKU'  : 'Foto tempat usaha, SPPT, atau dokumen pendukung usaha.',
@@ -436,7 +430,7 @@
     };
     const DEFAULT_KETERANGAN = 'Dokumen tambahan menyesuaikan jenis surat yang diajukan.';
 
-    // ── Dinamis info jenis surat ─────────────────────────────────────────────
+    // Dinamis info jenis surat
     const selectSurat   = document.getElementById('jenis_surat_id');
     const infoDefault   = document.getElementById('surat-info-default');
     const infoCard      = document.getElementById('surat-info-card');
@@ -484,7 +478,7 @@
                 }
             }
 
-            // ── Teks keterangan Dokumen Pendukung Lainnya ────────────────────
+            // Keterangan Dokumen Pendukung Lainnya
             if (keteranganEl) {
                 // Ambil kode surat dari teks option, misal: "Surat Keterangan Usaha (SKU)" → "SKU"
                 const kodeMatch = selected.text.match(/\(([^)]+)\)\s*$/);
@@ -510,7 +504,7 @@
         updateSuratInfo(); // jalankan langsung untuk kondisi old() atau edit
     }
 
-    // ── Helper tampilan nama file yang diunggah ───────────────────────────────
+    // Helper tampilan nama file yang diunggah
     function updateFileName(input, labelId) {
         const label = document.getElementById(labelId);
         if (!label) return;

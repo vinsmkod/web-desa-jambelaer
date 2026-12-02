@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ── Admin & Perangkat Desa Users (SRS-F-001 & SRS-F-014) ───────────
+        // Admin & Perangkat Desa Users
         UserModel::updateOrCreate(
             ['email' => 'admin@jambelaer.id'],
             [
@@ -72,7 +72,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // ── Produk UMKM ─────────────────────────────────────────────────────
+        // Produk UMKM
         $produk = [
             [
                 'slug'       => 'gula-aren',
@@ -154,7 +154,7 @@ class DatabaseSeeder extends Seeder
                 'is_active'   => true,
                 'urutan'      => 4,
             ],
-            // ── Opak – 7 Produsen Lokal Khas Desa Jambelaer ───────────────
+            // Opak – 7 Produsen Lokal Khas Desa Jambelaer
             [
                 'slug'             => 'opak-ma-wiwin',
                 'title'            => 'Opak Ma Wiwin',
@@ -343,7 +343,7 @@ class DatabaseSeeder extends Seeder
             UMKMModel::updateOrCreate(['slug' => $p['slug']], $p);
         }
 
-        // ── Pengaturan Desa ──────────────────────────────────────────────────
+        // Pengaturan Desa
         $settings = [
             ['key' => 'desa_nama',         'value' => 'Desa Jambelaer',            'label' => 'Nama Desa',              'group' => 'identitas'],
             ['key' => 'desa_kecamatan',    'value' => 'Dawuan',                    'label' => 'Kecamatan',              'group' => 'identitas'],
@@ -365,7 +365,7 @@ class DatabaseSeeder extends Seeder
             PengaturanModel::updateOrCreate(['key' => $s['key']], $s);
         }
 
-        // ── Budaya ──────────────────────────────────────────────────────────
+        // Budaya
         $budayas = [
             [
                 'title'    => 'Ruwatan Bumi (Hajat Bumi)',
@@ -400,7 +400,7 @@ class DatabaseSeeder extends Seeder
             BudayaModel::updateOrCreate(['title' => $b['title']], $b);
         }
 
-        // ── Berita Desa ──────────────────────────────────────────────────────
+        // Berita Desa
         $beritaList = [
             [
                 'judul'        => 'Pemerintah Desa Jambelaer Luncurkan Portal Informasi Resmi Berbasis Digital',
@@ -441,7 +441,7 @@ class DatabaseSeeder extends Seeder
             BeritaModel::firstOrCreate(['slug' => $br['slug']], $br);
         }
 
-        // ── Wisata ──────────────────────────────────────────────────────────
+        // Wisata
         $wisataList = [
             [
                 'nama'             => 'Curug Cipeuteuy',

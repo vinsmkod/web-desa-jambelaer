@@ -6,7 +6,7 @@
 
 @section('content')
 
-{{-- ── Top Stat Cards ── --}}
+{{-- Top Stat Cards --}}
 <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-xs">
         <div class="w-11 h-11 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 flex-shrink-0">
@@ -49,7 +49,7 @@
     </div>
 </div>
 
-{{-- ── Action Header & Filter Tabs ── --}}
+{{-- Action Header & Filter Tabs --}}
 <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-5 shadow-xs">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <!-- Search Form -->
@@ -95,7 +95,7 @@
     </div>
 </div>
 
-{{-- ── Table Acara ── --}}
+{{-- Table Acara --}}
 <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
     @if($acaras->isEmpty())
         <div class="flex flex-col items-center justify-center py-16 text-center px-4">

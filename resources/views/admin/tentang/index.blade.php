@@ -146,7 +146,7 @@
 
 </div>
 
-{{-- ══ Modal Edit Anggota ════════════════════════════════════════════════════ --}}
+{{-- Modal Edit Anggota --}}
 <div id="edit-struktur-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
     <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
         {{-- Header --}}

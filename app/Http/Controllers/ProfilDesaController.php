@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProfilDesaModel;
-use App\Models\TentangMisiModel;
-use App\Models\TentangTimelineModel;
 use Illuminate\Contracts\View\View;
 
 /**

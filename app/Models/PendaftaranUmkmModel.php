@@ -149,7 +149,7 @@ class PendaftaranUmkmModel extends Model
         return asset('uploads/img/DESA_JAMBELAER.png');
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
 
     public function user(): BelongsTo
     {

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -92,7 +91,7 @@ class UserModel extends Authenticatable
         return $this->role === self::ROLE_MASYARAKAT;
     }
 
-    // ── Matriks Hak Akses Berdasarkan SRS ────────────────────────────────────
+    // Matriks Hak Akses Pengguna
 
     /**
      * SRS-F-002: Kelola Profil Desa (Staff Desa, Kepala Desa)
@@ -281,7 +280,7 @@ class UserModel extends Authenticatable
         ];
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
 
     /**
      * Agenda acara yang dibuat oleh admin/user ini.

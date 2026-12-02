@@ -107,7 +107,7 @@
 
 <body class="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased flex">
 
-    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <!-- Sidebar -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-[220px] bg-white border-r border-slate-200 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-sm">
 
         <!-- Brand -->
@@ -311,7 +311,7 @@
     <!-- Sidebar Overlay (mobile) -->
     <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden lg:hidden" onclick="closeSidebar()"></div>
 
-    <!-- ══════════════ MAIN CONTENT ══════════════ -->
+    <!-- Main Content -->
     <div class="flex-1 flex flex-col min-h-screen lg:pl-[220px]">
 
         <!-- Topbar -->

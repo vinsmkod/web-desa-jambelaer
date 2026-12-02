@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     @php
-        // â”€â”€ SEO Globals â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // SEO Globals
         $siteName    = 'Sistem Informasi Desa Jambelaer';
         $siteUrl     = config('app.url', 'https://desajambelaer.sainzlab.my.id');
         $defaultImg  = $siteUrl . '/' . ltrim(asset('uploads/img/DESA_JAMBELAER.png'), '/');
@@ -99,7 +99,7 @@
             --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
             --font-serif:   'Lora', ui-serif, Georgia, serif;
 
-            /* â”€â”€ Forest Green Scale â”€â”€ */
+            /* Forest Green Scale */
             --color-forest-950: #071a10;
             --color-forest-900: #0d2b1d;
             --color-forest-800: #1a4731;
@@ -111,7 +111,7 @@
             --color-forest-100: #d6efdf;
             --color-forest-50:  #f0f9f3;
 
-            /* â”€â”€ Warm Sand / Stone Scale â”€â”€ */
+            /* Warm Sand / Stone Scale */
             --color-sand-900:  #4a3520;
             --color-sand-700:  #7a5c30;
             --color-sand-500:  #b88a48;
@@ -121,12 +121,12 @@
             --color-sand-100:  #f2e8d0;
             --color-sand-50:   #faf4e8;
 
-            /* â”€â”€ Page Background â”€â”€ */
+            /* Page Background */
             --color-page:      #fdfaf5;
             --color-surface:   #ffffff;
         }
 
-        /* â”€â”€ Base â”€â”€ */
+        /* Base */
         html { scroll-behavior: smooth; }
         body { background-color: var(--color-page); }
 
@@ -135,7 +135,7 @@
         ::-webkit-scrollbar-thumb  { background: #c9a06a; border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: #b88a48; }
 
-        /* â”€â”€ Reveal & Animate on Scroll â”€â”€ */
+        /* Reveal & Animate on Scroll */
         .reveal-on-scroll,
         .reveal-fade-up {
             opacity: 0;
@@ -188,7 +188,7 @@
         .delay-400 { transition-delay: 400ms; }
         .delay-500 { transition-delay: 500ms; }
 
-        /* â”€â”€ Navbar Link Styles â”€â”€ */
+        /* Navbar Link Styles */
         .nav-link-active {
             color: #1a4731;
             font-weight: 600;
@@ -222,7 +222,7 @@
         .nav-link-hover:hover { color: #1a4731; }
         .nav-link-hover:hover::after { background: #b88a48; }
 
-        /* â”€â”€ Navbar Dropdown â”€â”€ */
+        /* Navbar Dropdown */
         .nav-dropdown { position: relative; }
         .nav-dropdown-btn {
             display: inline-flex;
@@ -306,7 +306,7 @@
         .nav-dropdown-panel a:hover .dp-icon { background: #d6efdf; }
         .dp-divider { height: 1px; background: #f5f5f4; margin: 4px 6px; }
 
-        /* â”€â”€ Mobile Accordion â”€â”€ */
+            // Mobile Accordion
         .mob-acc-body {
             max-height: 0;
             overflow: hidden;
@@ -316,7 +316,7 @@
         .mob-acc-chev { transition: transform 0.22s; }
         .mob-acc-chev.open { transform: rotate(180deg); }
 
-        /* â”€â”€ Section Label Pill â”€â”€ */
+        /* Section Label Pill */
         .section-label {
             display: inline-block;
             font-size: 0.65rem;
@@ -330,7 +330,7 @@
             border: 1px solid #aeddc4;
         }
 
-        /* â”€â”€ Divider Bar â”€â”€ */
+        /* Divider Bar */
         .section-divider {
             width: 48px;
             height: 3px;
@@ -339,7 +339,7 @@
             margin: 14px auto 0;
         }
 
-        /* â”€â”€ Buttons â”€â”€ */
+        /* Buttons */
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -384,7 +384,7 @@
             transform: translateY(-1px);
         }
 
-        /* ── Tombol Utama Layanan Masyarakat (Kirim/Submit) ── */
+        /* Tombol Utama Layanan Masyarakat (Kirim/Submit) */
         .btn-submit-layanan {
             display: inline-flex;
             align-items: center;
@@ -465,13 +465,13 @@
             to { transform: rotate(360deg); }
         }
 
-        /* â”€â”€ Paper Texture Overlay â”€â”€ */
+        /* Paper Texture Overlay */
         .paper-bg {
             background-color: #fdfaf5;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23fdfaf5'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23f5ead6' opacity='0.3'/%3E%3C/svg%3E");
         }
 
-        /* â”€â”€ Card Style â”€â”€ */
+        /* Card Style */
         .card-village {
             background: #ffffff;
             border: 1px solid #e7e5e4;
@@ -496,7 +496,7 @@
 
 <body class="font-sans text-stone-800 paper-bg antialiased overflow-x-hidden">
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• NAVBAR â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Navbar -->
     <header id="main-header" role="banner" class="fixed top-0 left-0 w-full z-50 bg-white border-b border-stone-200 transition-shadow duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 lg:h-[68px]">
@@ -765,7 +765,7 @@
         </nav>
     </header>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• PAGE CONTENT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Page Content -->
     <main role="main" class="pt-16 lg:pt-[68px]">
         @yield('content')
     </main>
@@ -907,7 +907,7 @@
         <i data-lucide="arrow-up" class="w-4 h-4"></i>
     </button>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• SHARED SCRIPTS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Init Lucide icons
@@ -937,7 +937,7 @@
                 behavior: 'smooth'
             }));
 
-            // â”€â”€ Desktop Dropdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // Desktop Dropdown
             const dropdowns = document.querySelectorAll('.nav-dropdown');
             dropdowns.forEach(function(dd) {
                 const btn = dd.querySelector('.nav-dropdown-btn');
@@ -956,7 +956,7 @@
                 if (e.key === 'Escape') { dropdowns.forEach(d => { d.classList.remove('open'); const b = d.querySelector('.nav-dropdown-btn'); if(b) b.setAttribute('aria-expanded','false'); }); }
             });
 
-            // â”€â”€ Mobile Menu Toggle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const hamburger = document.getElementById('hamburger-icon');
@@ -970,7 +970,7 @@
                 closeIcon.classList.toggle('hidden');
             });
 
-            // â”€â”€ Mobile Accordion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // Mobile Accordion
             function setupAcc(btnId, bodyId, chevId) {
                 const btn  = document.getElementById(btnId);
                 const body = document.getElementById(bodyId);
@@ -986,7 +986,7 @@
             setupAcc('mob-informasi-btn', 'mob-informasi-body','mob-informasi-chev');
             setupAcc('mob-potensi-btn',   'mob-potensi-body',  'mob-potensi-chev');
 
-            // â”€â”€ Scroll Reveal Observer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // Scroll Reveal Observer
             const revealEls = document.querySelectorAll('.reveal-on-scroll, .reveal-fade-up, .reveal-fade-left, .reveal-fade-right, .reveal-zoom-in, .reveal-fade-in, [data-aos]');
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
@@ -1066,7 +1066,7 @@
             }
         });
 
-        // ── Auto Loading & Double-Submit Protection for Layanan Masyarakat Buttons ──
+        // Auto Loading & Double-Submit Protection for Layanan Masyarakat Buttons
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('form').forEach(function(form) {
                 if (form.id === 'contact-form') return; // Handled by its own AJAX script

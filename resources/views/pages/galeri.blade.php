@@ -18,9 +18,7 @@
 
 @section('content')
 
-{{-- ══════════════════════════════════════════════════════════════════
-     PAGE HEADER BANNER & BREADCRUMB
-══════════════════════════════════════════════════════════════════ --}}
+{{-- Page Header Banner & Breadcrumb --}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
     <nav class="flex items-center gap-1.5 text-xs text-stone-500 mb-4 reveal-fade-up">
         <a href="{{ route('home') }}" class="hover:text-forest-800 transition-colors">Beranda</a>
@@ -43,7 +41,7 @@
 <div class="bg-white pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {{-- ── Filter Category Buttons ── --}}
+        {{-- Filter Category Buttons --}}
         <div class="flex flex-wrap items-center justify-center gap-2 py-10 reveal-on-scroll">
             <button onclick="filterGallery('all')" id="btn-cat-all"
                 class="gallery-filter-btn px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all duration-300 bg-forest-800 text-white shadow-sm border border-forest-800">
@@ -57,7 +55,7 @@
             @endforeach
         </div>
 
-        {{-- ── Gallery Grid ── --}}
+        {{-- Gallery Grid --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($galeris as $index => $g)
             <div class="gallery-item bg-white rounded-xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md hover:border-forest-200 transition-all duration-300 flex flex-col group reveal-fade-up"

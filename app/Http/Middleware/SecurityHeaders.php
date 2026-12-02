@@ -20,28 +20,22 @@ class SecurityHeaders
     {
         $response = $next($request);
 
-        // ── X-Content-Type-Options ────────────────────────────────────────────
-        // Mencegah browser "menebak" tipe konten (MIME sniffing attack)
+        // X-Content-Type-Options: Mencegah browser "menebak" tipe konten (MIME sniffing attack)
         $response->headers->set('X-Content-Type-Options', 'nosniff');
 
-        // ── X-Frame-Options ──────────────────────────────────────────────────
-        // Mencegah halaman dimuat dalam iframe dari domain lain (Clickjacking)
+        // X-Frame-Options: Mencegah halaman dimuat dalam iframe dari domain lain (Clickjacking)
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
 
-        // ── X-XSS-Protection ─────────────────────────────────────────────────
-        // Header legacy untuk browser lama, tetap berguna
+        // X-XSS-Protection: Header legacy untuk browser lama
         $response->headers->set('X-XSS-Protection', '1; mode=block');
 
-        // ── Referrer-Policy ───────────────────────────────────────────────────
-        // Hanya kirim referrer ke same-origin, tidak bocor ke domain luar
+        // Referrer-Policy: Hanya kirim referrer ke same-origin, tidak bocor ke domain luar
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-        // ── Permissions-Policy ────────────────────────────────────────────────
-        // Batasi fitur browser berbahaya yang tidak diperlukan
+        // Permissions-Policy: Batasi fitur browser yang tidak diperlukan
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
 
-        // ── Content-Security-Policy (CSP) ────────────────────────────────────
-        // Hanya izinkan sumber yang dipercaya untuk script, style, gambar, dll.
+        // Content-Security-Policy (CSP): Sumber terpercaya untuk script, style, gambar, dll.
         $csp = implode('; ', [
             "default-src 'self'",
             "script-src 'self' 'unsafe-inline' cdn.jsdelivr.net unpkg.com fonts.googleapis.com",

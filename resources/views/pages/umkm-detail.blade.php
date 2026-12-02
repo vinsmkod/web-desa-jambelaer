@@ -70,7 +70,7 @@
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
 
-            {{-- ── Left: Image ── --}}
+            {{-- Left: Image --}}
             <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
                 <div class="relative rounded-xl overflow-hidden shadow-sm border border-stone-200 bg-white">
                     <img src="{{ $product->img_url }}" alt="Produk {{ $product->title }} dari UMKM {{ $product->producer ?? 'Desa Jambelaer' }}"
@@ -104,7 +104,7 @@
                 @endif
             </div>
 
-            {{-- ── Right: Info ── --}}
+            {{-- Right: Info --}}
             <div class="lg:col-span-7 space-y-5 reveal-on-scroll delay-100">
 
                 {{-- Header --}}

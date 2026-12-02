@@ -84,7 +84,7 @@
     ];
 @endphp
 
-{{-- ── Tab Navigation ─────────────────────────────────────────────────────── --}}
+{{-- Tab Navigation --}}
 <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-2xl p-1.5 mb-6 overflow-x-auto shadow-sm">
     @foreach($settings as $group => $items)
     @php $meta = $groupMeta[$group] ?? ['label' => ucfirst($group), 'icon' => 'settings', 'color' => 'forest']; @endphp

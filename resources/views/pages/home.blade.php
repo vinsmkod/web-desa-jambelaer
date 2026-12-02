@@ -51,9 +51,7 @@
 
 @section('content')
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     1. HERO SECTION â€” Split Layout
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- HERO SECTION - Split Layout --}}
 <section class="relative overflow-hidden bg-forest-900 rounded-[28px] sm:rounded-[32px] mx-3 sm:mx-5 lg:mx-6 mt-4 sm:mt-6 mb-1 shadow-md">
     {{-- Subtle texture / ambient glow --}}
     <div class="absolute -top-24 -right-24 w-96 h-96 bg-sand-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -71,7 +69,7 @@
                         <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-sand-300">WEBSITE RESMI PEMERINTAH DESA</span>
                     </div>
                     <div class="pt-2">
-                        <span class="block text-xs sm:text-sm text-sand-200/80 font-medium tracking-wide">Kecamatan Dawuan â€¢ Kabupaten Subang â€¢ Jawa Barat</span>
+                        <span class="block text-xs sm:text-sm text-sand-200/80 font-medium tracking-wide">Kecamatan Dawuan • Kabupaten Subang • Jawa Barat</span>
                     </div>
                 </div>
 
@@ -131,9 +129,7 @@
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     2. STATISTIK DESA â€” Metric Cards
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- STATISTIK DESA - Metric Cards --}}
 <section class="py-14 sm:py-16 bg-white border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -209,9 +205,7 @@
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     3. SAMBUTAN KEPALA DESA + SEKILAS PROFIL â€” Institutional Welcome
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- SAMBUTAN KEPALA DESA + SEKILAS PROFIL - Institutional Welcome --}}
 @php
 $kadesNama = \App\Models\PengaturanModel::get('kades_nama', 'Sahar Dwi Anugrah, S.Kom');
 $kadesJabatan = \App\Models\PengaturanModel::get('kades_jabatan', 'Kepala Desa Jambelaer');
@@ -297,9 +291,7 @@ $sambutanTeks = \App\Models\PengaturanModel::get('sambutan_teks', 'Selamat datan
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     4. POTENSI DESA â€” 3 Main Feature Pillars
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- POTENSI DESA - 3 Main Feature Pillars --}}
 <section class="py-16 sm:py-20 bg-white border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -367,9 +359,7 @@ $sambutanTeks = \App\Models\PengaturanModel::get('sambutan_teks', 'Selamat datan
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     8. BERITA & INFORMASI DESA â€” News Stream
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- BERITA & INFORMASI DESA - News Stream --}}
 <section class="py-16 sm:py-20 bg-white border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -398,7 +388,7 @@ $sambutanTeks = \App\Models\PengaturanModel::get('sambutan_teks', 'Selamat datan
                     <div class="p-5">
                         <div class="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] text-stone-400 font-medium mb-2">
                             <span class="whitespace-nowrap"><i data-lucide="calendar" class="w-3 h-3 inline mr-1"></i>{{ $berita->published_at ? $berita->published_at->format('d M Y') : $berita->created_at->format('d M Y') }}</span>
-                            <span>â€¢</span>
+                            <span>•</span>
                             <span class="min-w-0 truncate"><i data-lucide="user" class="w-3 h-3 inline mr-1"></i>{{ $berita->penulis }}</span>
                         </div>
                         <h3 class="font-display font-bold text-base text-forest-900 group-hover:text-forest-700 transition-colors leading-snug">
@@ -427,9 +417,7 @@ $sambutanTeks = \App\Models\PengaturanModel::get('sambutan_teks', 'Selamat datan
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     10. LAYANAN & PENGADUAN MASYARAKAT â€” 4 Service Cards
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- LAYANAN & PENGADUAN MASYARAKAT - 4 Service Cards --}}
 <section class="py-16 sm:py-20 bg-white border-b border-stone-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 

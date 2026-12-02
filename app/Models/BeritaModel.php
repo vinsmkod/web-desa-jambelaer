@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class BeritaModel extends Model
 {
@@ -87,11 +86,11 @@ class BeritaModel extends Model
             }
         }
 
-        // Fallback: placeholder berita (bukan logo desa)
+        // Fallback placeholder berita
         return asset('uploads/img/beranda.jpeg');
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
     
     /**
      * User/Admin yang membuat berita ini.

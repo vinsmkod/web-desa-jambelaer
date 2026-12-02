@@ -37,7 +37,7 @@ use App\Models\AcaraModel;
 use App\Models\BeritaModel;
 use App\Models\WisataModel;
 
-// ── Frontend Routes ─────────────────────────────────────────────────────────
+// Frontend Routes
 
 // Sitemap XML — harus diakses sebelum route lain agar tidak tertutup wildcard
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
@@ -215,7 +215,7 @@ Route::get('/kontak', function () {
 
 Route::post('/kontak', [KontakController::class, 'store'])->middleware('throttle:6,1')->name('kontak.store');
 
-// ── 4 Modul Layanan Masyarakat Terpisah ───────────────────────────────────────
+// Layanan Masyarakat
 
 // 1. Modul Pengajuan Pembuatan Surat (SRS-F-010.1)
 Route::get('/pengajuan-surat', [PengajuanSuratController::class, 'create'])->name('pengajuan.surat');
@@ -233,16 +233,16 @@ Route::post('/pertanyaan-umum', [PertanyaanUmumController::class, 'store'])->nam
 Route::get('/pendaftaran-umkm', [PendaftaranUmkmController::class, 'create'])->name('pendaftaran-umkm.create');
 Route::post('/pendaftaran-umkm', [PendaftaranUmkmController::class, 'store'])->name('pendaftaran-umkm.store');
 
-// ── Autentikasi Masyarakat ───────────────────────────────────────────────────
+// Autentikasi Masyarakat
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// ── Riwayat & Tracking Layanan Masyarakat (Wajib Login) ──────────────────────
+// Riwayat & Tracking Layanan Masyarakat (Wajib Login)
 Route::middleware([\App\Http\Middleware\MasyarakatAuth::class])->group(function () {
-    // ── Profil Akun Masyarakat ──
+    // Profil Akun Masyarakat
     Route::get('/profil', [ProfilMasyarakatController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilMasyarakatController::class, 'update'])->name('profil.update');
     Route::get('/profil-saya', fn() => redirect()->route('profil.edit'))->name('profil.saya');
@@ -251,7 +251,7 @@ Route::middleware([\App\Http\Middleware\MasyarakatAuth::class])->group(function 
     Route::get('/pengajuan-saya/{jenis}/{id}', [PengajuanSayaController::class, 'showDetail'])->name('pengajuan.show.detail');
     Route::get('/pengajuan-saya/{id}', [PengajuanSayaController::class, 'show'])->whereNumber('id')->name('pengajuan.show');
 
-    // ── Edit Layanan Masyarakat (hanya pengajuan milik sendiri yang masih dapat diubah) ──
+    // Edit Layanan Masyarakat (hanya pengajuan milik sendiri yang masih dapat diubah)
 
     // 1. Pengajuan Pembuatan Surat (SRS-F-010.1)
     Route::get('/pengajuan-surat/{id}/edit', [PengajuanSuratController::class, 'edit'])->whereNumber('id')->name('pengajuan.surat.edit');
@@ -269,7 +269,7 @@ Route::middleware([\App\Http\Middleware\MasyarakatAuth::class])->group(function 
     Route::get('/pendaftaran-umkm/{id}/edit', [PendaftaranUmkmController::class, 'edit'])->whereNumber('id')->name('pendaftaran-umkm.edit');
     Route::put('/pendaftaran-umkm/{id}', [PendaftaranUmkmController::class, 'update'])->whereNumber('id')->name('pendaftaran-umkm.update');
 
-    // ── Batalkan Pengajuan Layanan Masyarakat (hanya pemilik sendiri yang masih dapat dibatalkan) ──
+    // Batalkan Pengajuan Layanan Masyarakat (hanya pemilik sendiri yang masih dapat dibatalkan)
     // Mekanisme: perubahan status menjadi "dibatalkan" (bukan hapus data), sesuai workflow
     // berbasis status yang digunakan sistem. Endpoint hanya menerima POST + CSRF token.
 
@@ -333,7 +333,7 @@ Route::get('/berita/{slug}', function ($slug) {
     return view('pages.berita-detail', compact('berita', 'rekomendasi'));
 })->name('berita.detail');
 
-// ── Admin Routes ─────────────────────────────────────────────────────────────
+// Admin Routes
 
 Route::prefix('admin')->name('admin.')->group(function () {
     // Protected routes — semua aktor perangkat desa melewati AdminAuth middleware

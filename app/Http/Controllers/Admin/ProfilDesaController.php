@@ -8,16 +8,14 @@ use App\Models\ProfilDesaModel;
 use App\Models\TentangMisiModel;
 use App\Models\TentangTimelineModel;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
+/**
+ * Controller untuk mengelola konten Profil Desa dari panel admin.
+ */
 class ProfilDesaController extends Controller
 {
-    // ══════════════════════════════════════════════════════════════════════
-    //  KELOLA PROFIL DESA (SRS-F-002)
-    //  Konten halaman publik /profil-desa dikelola dari sini.
-    // ══════════════════════════════════════════════════════════════════════
 
     /**
      * Halaman "Kelola Profil Desa" (multi-section dalam satu halaman).

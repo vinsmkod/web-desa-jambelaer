@@ -23,7 +23,7 @@ class StrukturDesaModel extends Model
         return 'https://ui-avatars.com/api/?name=' . urlencode($this->nama) . '&background=065f46&color=fff&size=200';
     }
 
-    // ── Relationships ────────────────────────────────────────────────────────
+    // Relationships
 
     /**
      * User/Admin yang membuat data struktur desa ini.

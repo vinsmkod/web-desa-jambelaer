@@ -225,9 +225,7 @@
         </div>
         @endif
 
-        {{-- ══════════════════════════════════════════════════════════
-             DETAIL SPESIFIK SESUAI MODUL
-        ══════════════════════════════════════════════════════════ --}}
+        {{-- Detail Spesifik Sesuai Modul --}}
         <div class="p-6 sm:p-8 space-y-6">
 
             @if($jenisLayanan === 'pengajuan_surat')

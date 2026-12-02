@@ -104,7 +104,6 @@ class AcaraController extends Controller
             'jumlah_peserta'   => ['nullable', 'integer', 'min:0'],
             'deskripsi_acara'  => ['required', 'string'],
             'foto_bukti'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
-            'dokumen_lampiran' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             'dipublikasikan'   => ['nullable'],
             'catatan_admin'    => ['nullable', 'string'],
         ], [
@@ -114,7 +113,6 @@ class AcaraController extends Controller
             'name.required'            => 'Nama penyelenggara/panitia wajib diisi.',
             'deskripsi_acara.required' => 'Deskripsi acara wajib diisi.',
             'foto_bukti.image'         => 'Poster/Foto acara harus berupa gambar.',
-            'dokumen_lampiran.mimes'   => 'Dokumen lampiran harus berformat PDF.',
         ]);
 
         $fotoPath = null;
@@ -127,11 +125,6 @@ class AcaraController extends Controller
             $filename = 'acara_' . time() . '_' . Str::slug(substr($request->nama_acara, 0, 30)) . '.' . $file->getClientOriginalExtension();
             $file->move($dir, $filename);
             $fotoPath = '/uploads/acara/' . $filename;
-        }
-
-        $dokumenPath = null;
-        if ($request->hasFile('dokumen_lampiran')) {
-            $dokumenPath = $request->file('dokumen_lampiran')->store('agenda-acara', 'public');
         }
 
         $dipublikasikan = ($request->has('dipublikasikan') || $request->dipublikasikan == '1');
@@ -148,7 +141,7 @@ class AcaraController extends Controller
             'jumlah_peserta'   => $request->jumlah_peserta ?: 0,
             'deskripsi_acara'  => $request->deskripsi_acara,
             'foto_bukti'       => $fotoPath,
-            'dokumen_lampiran' => $dokumenPath,
+            'dokumen_lampiran' => null,
             'status'           => 'disetujui',
             'dipublikasikan'   => $dipublikasikan,
             'is_read'          => true,
@@ -193,7 +186,6 @@ class AcaraController extends Controller
             'jumlah_peserta'   => ['nullable', 'integer', 'min:0'],
             'deskripsi_acara'  => ['required', 'string'],
             'foto_bukti'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
-            'dokumen_lampiran' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             'dipublikasikan'   => ['nullable'],
             'catatan_admin'    => ['nullable', 'string'],
         ], [
@@ -203,7 +195,6 @@ class AcaraController extends Controller
             'name.required'            => 'Nama penyelenggara wajib diisi.',
             'deskripsi_acara.required' => 'Deskripsi acara wajib diisi.',
             'foto_bukti.image'         => 'Poster/Foto acara harus berupa gambar.',
-            'dokumen_lampiran.mimes'   => 'Dokumen lampiran harus berformat PDF.',
         ]);
 
         $fotoPath = $acara->foto_bukti;
@@ -226,14 +217,6 @@ class AcaraController extends Controller
             $fotoPath = '/uploads/acara/' . $filename;
         }
 
-        $dokumenPath = $acara->dokumen_lampiran;
-        if ($request->hasFile('dokumen_lampiran')) {
-            if ($dokumenPath) {
-                Storage::disk('public')->delete($dokumenPath);
-            }
-            $dokumenPath = $request->file('dokumen_lampiran')->store('agenda-acara', 'public');
-        }
-
         $dipublikasikan = ($request->has('dipublikasikan') || $request->dipublikasikan == '1');
 
         $acara->update([
@@ -247,7 +230,6 @@ class AcaraController extends Controller
             'nama_instansi'    => $request->nama_instansi,
             'no_whatsapp'      => $request->no_whatsapp,
             'foto_bukti'       => $fotoPath,
-            'dokumen_lampiran' => $dokumenPath,
             'dipublikasikan'   => $dipublikasikan,
             'catatan_admin'    => $request->catatan_admin,
         ]);
